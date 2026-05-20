@@ -214,14 +214,18 @@ function cf_stream_render_block( $attributes ) {
 		return '';
 	}
 
-	// Aspect ratio → padding-top percentage
-	$ratios = [
-		'16:9' => '56.25%',
-		'9:16' => '177.78%',
-		'4:3'  => '75%',
-		'1:1'  => '100%',
-	];
-	$padding = $ratios[ $aspect ] ?? '56.25%';
+	// Build wrapper style per aspect ratio.
+	// Portrait/square: cap width so height never exceeds the viewport.
+	// Landscape: width fills container and height follows.
+	$css_aspect = str_replace( ':', '/', $aspect ); // e.g. "16:9" → "16/9"
+	if ( $aspect === '9:16' ) {
+		$wrapper_style = "position:relative;width:min(100%,calc(100svh * 9 / 16));aspect-ratio:9/16;margin:0 auto;background:#000;";
+	} elseif ( $aspect === '1:1' ) {
+		$wrapper_style = "position:relative;width:min(100%,100svh);aspect-ratio:1/1;margin:0 auto;background:#000;";
+	} else {
+		// 16:9 and 4:3 — landscape
+		$wrapper_style = "position:relative;width:100%;aspect-ratio:{$css_aspect};background:#000;";
+	}
 
 	// Build iframe src query string
 	$params = [];
@@ -239,8 +243,8 @@ function cf_stream_render_block( $attributes ) {
 	$loading = ! empty( $attributes['lazy'] ) ? ' loading="lazy"' : '';
 
 	return sprintf(
-		'<div class="wp-block-saltmedia-cf-stream"><div class="cf-stream-wrapper" style="padding-top:%s"><iframe src="%s" style="border:none;position:absolute;top:0;left:0;height:100%%;width:100%%;" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen="true" title="%s"%s></iframe></div></div>',
-		esc_attr( $padding ),
+		'<div class="wp-block-saltmedia-cf-stream"><div class="cf-stream-wrapper" style="%s"><iframe src="%s" style="border:none;position:absolute;top:0;left:0;height:100%%;width:100%%;" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen="true" title="%s"%s></iframe></div></div>',
+		esc_attr( $wrapper_style ),
 		$src,
 		esc_attr( $title ),
 		$loading

@@ -1,13 +1,12 @@
 /* Frontend block styles */
 .wp-block-saltmedia-cf-stream {
-	margin: 0;
-	padding: 0;
+	margin-top: 50px;
+	margin-bottom: 50px;
 }
 
 .wp-block-saltmedia-cf-stream .cf-stream-wrapper {
+	/* aspect-ratio, width, and background set inline per block instance */
 	position: relative;
-	background: #000;
-	/* padding-top is set inline per aspect ratio */
 }
 
 .wp-block-saltmedia-cf-stream .cf-stream-wrapper iframe {

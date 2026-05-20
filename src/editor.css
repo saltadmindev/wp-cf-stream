@@ -91,9 +91,8 @@
 }
 
 .cf-stream-preview-thumb {
-	position: relative;
-	flex: 0 0 200px;
-	width: 200px;
+	/* dimensions set dynamically via inline style per aspect ratio */
+	flex-shrink: 0;
 }
 
 .cf-stream-preview-thumb img {

@@ -22,12 +22,17 @@ const ASPECT_OPTIONS = [
 	{ label: '1:1 — Square',     value: '1:1'  },
 ];
 
-const ASPECT_PADDING = {
-	'16:9': '56.25%',
-	'9:16': '177.78%',
-	'4:3':  '75%',
-	'1:1':  '100%',
-};
+// Editor thumbnail preview styles per aspect ratio.
+// Portrait/square cap the preview column width so it doesn't overflow.
+function previewThumbStyle( aspect ) {
+	if ( aspect === '9:16' ) {
+		return { position: 'relative', width: 'min(160px, calc(200px * 9 / 16))', aspectRatio: '9/16', flexShrink: 0 };
+	}
+	if ( aspect === '1:1' ) {
+		return { position: 'relative', width: '160px', aspectRatio: '1/1', flexShrink: 0 };
+	}
+	return { position: 'relative', flex: '0 0 200px', width: '200px', aspectRatio: aspect.replace( ':', '/' ), flexShrink: 0 };
+}
 
 export default function Edit( { attributes, setAttributes } ) {
 	const {
@@ -191,13 +196,11 @@ export default function Edit( { attributes, setAttributes } ) {
 	}
 
 	// Video selected — show preview
-	const padding = ASPECT_PADDING[ aspectRatio ] || '56.25%';
-
 	return (
 		<div { ...blockProps }>
 			{ inspector }
 			<div className="cf-stream-preview-wrap">
-				<div className="cf-stream-preview-thumb" style={ { paddingTop: padding } }>
+				<div className="cf-stream-preview-thumb" style={ previewThumbStyle( aspectRatio ) }>
 					<img
 						src={ `https://customer-${ customerCode }.cloudflarestream.com/${ videoUid }/thumbnails/thumbnail.jpg` }
 						alt={ videoTitle }
