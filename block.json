@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "saltmedia/cf-stream",
+  "version": "1.0.0",
+  "title": "CF Stream Video",
+  "category": "media",
+  "icon": "video-alt3",
+  "description": "Browse and embed Cloudflare Stream videos with full playback controls.",
+  "keywords": ["video", "cloudflare", "stream", "embed"],
+  "attributes": {
+    "videoUid":     { "type": "string",  "default": "" },
+    "videoTitle":   { "type": "string",  "default": "" },
+    "aspectRatio":  { "type": "string",  "default": "16:9" },
+    "controls":     { "type": "boolean", "default": true },
+    "autoplay":     { "type": "boolean", "default": false },
+    "loop":         { "type": "boolean", "default": false },
+    "muted":        { "type": "boolean", "default": false },
+    "preload":      { "type": "boolean", "default": true },
+    "lazy":         { "type": "boolean", "default": true }
+  },
+  "supports": {
+    "html":  false,
+    "align": ["wide", "full"]
+  },
+  "textdomain": "cf-stream"
+}
